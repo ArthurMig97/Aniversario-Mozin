@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário ✨</title>
+
+  <!-- Fonte estilo carta manuscrita -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --branco: #ffffff;
+      --rosa-claro: #f6c1d1;
+      --creme: #fff4e6;
+      --rosa-hover: #f2a8bd;
+      --texto: #5a3a42;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--branco), var(--creme));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      color: var(--texto);
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 26px;
+      border-radius: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.5s ease;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      margin-bottom: 16px;
+      color: #c97b92;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    button {
+      background: var(--rosa-claro);
+      border: none;
+      border-radius: 30px;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--texto);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: var(--rosa-hover);
+      transform: translateY(-2px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .final {
+      margin-top: 20px;
+      font-style: italic;
+      color: #7a4a55;
+      font-size: 1.8rem;
+      font-family: 'Great Vibes', cursive;
+      animation: loveReveal 2s ease forwards;
+      opacity: 0;
+    }
+    .photo {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        animation: photoReveal 2.2s ease forwards;
+        opacity: 0;
+        }
+
+    .photo img {
+        width: 100%;
+        max-width: 220px; /* tamanho ideal para PC e iPhone */
+        height: auto;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+        @keyframes photoReveal {
+        from {
+        opacity: 0;
+        transform: translateY(12px);
+        }
+        to {
+        opacity: 1;
+        transform: translateY(0);
+        }
+    }
+
+    @keyframes loveReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    /* Corações flutuando */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 8s linear forwards;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Pétalas caindo */
+    .petal {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle at 30% 30%, #ffd1dc, #f6a8bd);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+      animation: fall 10s linear forwards;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Controle de música */
+    .music {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: transparent;
+      border: 1px solid var(--rosa-claro);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .music:hover {
+      background: var(--rosa-claro);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <button class="music" id="musicBtn">♪ Música</button>
+    <h1>My Love 🌷</h1>
+
+    <p id="text">
+      Oi Mozinho, preparei um pequeno gesto pra te parabenizar no seu dia 🥰
+    </p>
+
+    <button id="btn">Continuar</button>
+
+    <p id="final" class="final hidden">
+      Eu Te Amo ❤️❤️❤️
+    </p>
+    <div id="photoContainer" class="photo hidden">
+    <img src="foto.jpg" alt="Nós dois juntos" />
+  </div>
+
+  <script>
+    /* 🎵 Música (adicione seu arquivo MP3 na pasta do projeto)
+       Exemplo: coloque um arquivo chamado musica.mp3 e mantenha o código abaixo */
+    const audio = new Audio('musica.mp3');
+    audio.loop = true;
+    audio.volume = 0.25; // começa bem suave
+    let tocando = false;
+
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', () => {
+      if (!tocando) {
+        audio.play();
+        musicBtn.textContent = '⏸ Pausar';
+      } else {
+        audio.pause();
+        musicBtn.textContent = '♪ Música';
+      }
+      tocando = !tocando;
+    });
+
+
+    const mensagens = [
+      'Hoje é um dia especial… de uma pessoa que merece ser lembrada com carinho.',
+      'Um dia que traz mais luz, mais sorrisos e mais beleza ao mundo.',
+      'Porque alguém muito especial completa mais um ano de vida.',
+      'Alguém que faz meus dias ficarem mais leves sem nem perceber.',
+      'Que se tornou a maior alegria das minhas manhãs (e do restante do dia ._.)',
+      'E que merece todas as coisas boas que existem.',
+      'Cada detalhe seu faz diferença… até nos meus pensamentos.',
+      'Agora… tem algo que eu gostaria de te dizer.',
+      'Feliz Aniversário Meu AMOOOORRR, você não sabe o quão feliz você me tornou após aparecer na minha vida,',
+      'tão de repente, porém de uma forma tão explosiva e surreal que eu não consigo mais sequer me imaginar sem você.',
+      'Parece até que nos conhecíamos há eras de tão rápido que criamos essa conexão 💖. Muitos anosss de vida, muita paz (eu trago kk),',
+      'muita luz, prosperidade e sucesso (que você já faz), você não sabe quanto orgulho eu e todos os que te conhecem temos de você,',
+      'é uma mulher incrível, inteligente, de personalidade maravilhosa e impecável em todos os aspectos, uma perfeição🤤🤤. Enfim, aproveite seu dia',
+      'e conte comigo sempre, espero ser seu homem sempre e que a gente não se separe mais.'
+    ];
+
+    const textosBotao = [
+      'Continuar',
+      'Mais um pouquinho…',
+      'Só mais um…',
+      'Não acabou ainda',
+      'Quase lá…',
+      'Tá chegando…',
+      'Mais um passinho 💕',
+      'Segura o coração…',
+      'Agora sim…',
+      'Estamos quase lá u.u',
+      'Tá chegando Patroa..',
+      'Tá acabando.. 🙈',
+      'Quaseeeee 😏',
+      'Último clique 🙊🙊'
+    ];
+
+    const ultimoTextoBotao = 'Último clique 🙊🙊';
+
+    let index = 0;
+
+    const text = document.getElementById('text');
+    const btn = document.getElementById('btn');
+    const final = document.getElementById('final');
+
+    btn.addEventListener('click', () => {
+      criarCoracao();
+      criarPetala();
+
+      index++;
+
+      if (index < mensagens.length) {
+        text.style.animation = 'none';
+        text.offsetHeight; // força reflow
+        text.style.animation = null;
+        text.textContent = mensagens[index];
+
+        if (index < textosBotao.length) {
+          btn.textContent = textosBotao[index];
+        }
+      } else {
+        // Último momento especial
+        text.classList.add('hidden');
+        btn.classList.add('hidden');
+        final.classList.remove('hidden');
+        document.getElementById('photoContainer').classList.remove('hidden');
+
+        // Aumenta levemente o volume da música no final
+        if (tocando) {
+          let vol = audio.volume;
+          const fade = setInterval(() => {
+            if (vol < 0.6) {
+              vol += 0.02;
+              audio.volume = vol;
+            } else {
+              clearInterval(fade);
+            }
+          }, 120);
+        }
+      }
+    });
+
+    function criarCoracao() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    function criarPetala() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 8 + Math.random() * 5 + 's';
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 12000);
+    }
+  </script>
+</body>
+</html>
